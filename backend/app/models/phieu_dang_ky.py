@@ -7,7 +7,7 @@ class PhieuDangKy(db.Model):
 
     MaPhieu = db.Column(db.Integer, primary_key=True)
     IdSinhVien = db.Column(
-        db.Integer,
+        db.BigInteger().with_variant(db.Integer, "sqlite"),
         db.ForeignKey("SinhVien.Id"),
         nullable=False
     )
