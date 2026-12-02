@@ -4,7 +4,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .config import Config
+from .core import register_error_handlers
 from .extensions import db, migrate
+from .modules.public import public_bp
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -28,6 +30,9 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     # Đăng ký toàn bộ SQLAlchemy models vào metadata
     from . import models  # noqa: F401
+
+    register_error_handlers(app)
+    app.register_blueprint(public_bp)
 
     @app.get("/")
     def home():
