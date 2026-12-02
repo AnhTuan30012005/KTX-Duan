@@ -1,4 +1,3 @@
-
 from app.extensions import db
 
 
@@ -9,17 +8,10 @@ class HopDong(db.Model):
     IdSinhVien = db.Column(
         db.BigInteger().with_variant(db.Integer, "sqlite"),
         db.ForeignKey("SinhVien.Id"),
-        nullable=False
+        nullable=False,
     )
     TrangThaiTienCoc = db.Column(db.Boolean, nullable=False)
-    MaPhong = db.Column(
-        db.Integer,
-        db.ForeignKey("Phong.MaPhong"),
-        nullable=False
-    )
+    MaPhong = db.Column(db.Integer, db.ForeignKey("Phong.MaPhong"), nullable=False)
     NgayLap = db.Column(db.DateTime, nullable=False)
-    MaNhanVien = db.Column(
-        db.Integer,
-        db.ForeignKey("NhanVien.MaNhanVien")
-    )
+    MaNhanVien = db.Column(db.Integer, db.ForeignKey("NhanVien.MaNhanVien"))
     TrangThaiHopDong = db.Column(db.Boolean)
