@@ -1,0 +1,17 @@
+VAI_TRO_NHAN_VIEN = 1
+VAI_TRO_BQL = 2
+
+VAI_TRO_LABELS = {
+    VAI_TRO_NHAN_VIEN: "Nhân viên",
+    VAI_TRO_BQL: "Ban Quản Lý",
+}
+
+PHIEU_CHO_DUYET = 0
+PHIEU_DA_DUYET = 1
+PHIEU_TU_CHOI = 2
+
+PHIEU_STATUS_LABELS = {
+    PHIEU_CHO_DUYET: "Chờ duyệt",
+    PHIEU_DA_DUYET: "Đã duyệt",
+    PHIEU_TU_CHOI: "Từ chối",
+}
