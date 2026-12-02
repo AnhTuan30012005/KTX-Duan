@@ -1,0 +1,17 @@
+.git
+.github
+__pycache__
+*.py[cod]
+*.db
+*.sqlite3
+.env
+.env.*
+backend/venv
+backend/instance
+frontend/node_modules
+frontend/dist
+.pytest_cache
+.coverage
+htmlcov
+.agents
+.agents.zip
