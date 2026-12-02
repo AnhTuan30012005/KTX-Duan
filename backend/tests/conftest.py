@@ -15,8 +15,8 @@ def app():
                 "connect_args": {"check_same_thread": False},
                 "poolclass": StaticPool,
             },
-            "JWT_SECRET_KEY": "test-jwt-secret",
-            "SECRET_KEY": "test-secret",
+            "JWT_SECRET_KEY": "test-jwt-secret-key-with-at-least-32-bytes",
+            "SECRET_KEY": "test-secret-key-with-at-least-32-bytes",
         }
     )
 

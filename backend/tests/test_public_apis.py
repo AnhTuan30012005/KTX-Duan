@@ -318,7 +318,7 @@ def test_utility_invoices_lookup_and_payment(app, client):
     assert data["Phong"]["TenPhong"] == "A101"
     inv = data["HoaDon"][0]
     assert inv["TienDien"] == 350_000  # 100 * 3500
-    assert inv["TienNuoc"] == 66_000   # 5.5 * 12000
+    assert inv["TienNuoc"] == 66_000  # 5.5 * 12000
     assert inv["TongTien"] == 416_000
 
     # Sai tên phòng -> 403
