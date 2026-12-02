@@ -13,6 +13,7 @@ function HomePage() {
         </Link>
         <nav className="home-nav" aria-label="Điều hướng trang chủ">
           <a className="home-nav-current" href="#lien-he">Thông tin liên hệ</a>
+          <Link className="home-nav-current" to="/admin/login">Cổng cán bộ</Link>
           <Link className="home-portal-link" to="/tong-quan">Cổng sinh viên <span aria-hidden="true">↗</span></Link>
         </nav>
       </header>
