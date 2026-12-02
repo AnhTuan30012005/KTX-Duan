@@ -6,7 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .config import Config
 from .core import register_error_handlers
 from .extensions import db, migrate
-from .modules.public import public_bp
+from .modules import auth_bp, bql_bp, public_bp, staff_bp
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -33,6 +33,9 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     register_error_handlers(app)
     app.register_blueprint(public_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(staff_bp)
+    app.register_blueprint(bql_bp)
 
     @app.get("/")
     def home():
