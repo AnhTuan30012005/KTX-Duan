@@ -7,7 +7,7 @@ class HopDong(db.Model):
 
     MaHopDong = db.Column(db.Integer, primary_key=True)
     IdSinhVien = db.Column(
-        db.BigInteger,
+        db.BigInteger().with_variant(db.Integer, "sqlite"),
         db.ForeignKey("SinhVien.Id"),
         nullable=False
     )
