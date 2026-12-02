@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    name: Package & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run backend tests before release
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          ruff check .
+          pytest --cov=app --cov-report=term-missing
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend bundle
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Create release archive
+        run: |
+          mkdir -p release-artifacts
+          cp -r frontend/dist release-artifacts/frontend-dist
+          cp -r backend/app backend/scripts backend/requirements.txt backend/wsgi.py backend/Dockerfile release-artifacts/
+          cp README.md LICENSE render.yaml ktxdhhue.sql release-artifacts/
+          tar -czf "ktx-dhhue-${GITHUB_REF_NAME}.tar.gz" -C release-artifacts .
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "ktx-dhhue-${GITHUB_REF_NAME}.tar.gz" \
+            --title "KTX Đại học Huế ${GITHUB_REF_NAME}" \
+            --generate-notes

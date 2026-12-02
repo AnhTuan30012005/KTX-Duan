@@ -2,7 +2,7 @@ from sqlalchemy.dialects import mysql, postgresql, sqlite
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.schema import CreateTable
 
-from app.config import _parse_bool, _parse_origins
+from app.config import _normalize_database_url, _parse_bool, _parse_origins
 from app.extensions import db
 
 
@@ -63,3 +63,13 @@ def test_config_helpers():
         "http://a.com",
         "https://b.com",
     ]
+    assert _normalize_database_url(None) == "sqlite:///ktx.db"
+    assert _normalize_database_url("postgres://u:p@h:5432/db") == "postgresql+psycopg://u:p@h:5432/db"
+    assert (
+        _normalize_database_url("postgresql://u:p@h:5432/db")
+        == "postgresql+psycopg://u:p@h:5432/db"
+    )
+    assert (
+        _normalize_database_url("mysql+pymysql://u:p@h:3306/db")
+        == "mysql+pymysql://u:p@h:3306/db"
+    )

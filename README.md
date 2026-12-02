@@ -112,6 +112,9 @@ Dự án phát hành theo giấy phép **[MIT License](LICENSE)**.
 
 ## Tài Liệu Liên Quan
 
+- [Tài liệu Người dùng (User Guide)](docs/user-guide.md)
+- [Tài liệu Phát triển (Developer Guide)](docs/development.md)
+- [Hướng dẫn Deploy Render & Release](docs/deploy-render.md)
 - [Hướng dẫn đóng góp (CONTRIBUTING)](CONTRIBUTING.md)
 - [Quy tắc ứng xử (CODE_OF_CONDUCT)](CODE_OF_CONDUCT.md)
 - [Chính sách bảo mật (SECURITY)](SECURITY.md)
